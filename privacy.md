@@ -5,7 +5,7 @@ title: Privacy Policy — ปั่นป่วน (Panpuan)
 
 # Privacy Policy — ปั่นป่วน (Panpuan)
 
-_Last updated: 2026-05-24_
+_Last updated: 2026-06-14_
 
 ## TL;DR
 
@@ -32,7 +32,7 @@ _Last updated: 2026-05-24_
 
 ## Third-party services
 
-- **Apple In-App Purchase (StoreKit)** — สำหรับการสมัคร Premium เท่านั้น ข้อมูลการชำระเงินจัดการโดย Apple ทั้งหมด เราไม่เห็น credit card / Apple ID ของคุณ
+- **Apple In-App Purchase (StoreKit)** — สำหรับการซื้อ "ปลดล็อกเต็ม" (จ่ายครั้งเดียว) เท่านั้น ข้อมูลการชำระเงินจัดการโดย Apple ทั้งหมด เราไม่เห็น credit card / Apple ID ของคุณ
 - **Apple Maps** — ใช้สำหรับวาด ride route ทำงาน on-device
 
 ## Children's Privacy (COPPA / PDPA)
@@ -45,12 +45,11 @@ _Last updated: 2026-05-24_
 - **ลบข้อมูล** — เปิดแอป → Settings → "ลบบัญชี" ลบทุกอย่างใน 1 ครั้ง (หรือลบแอปได้เลย ข้อมูลทั้งหมดถูกลบทันที)
 - **Export** — รุ่นนี้ยังไม่มีฟังก์ชัน export ถ้าต้องการ ติดต่อ leonlek@hotmail.com
 
-## Subscriptions
+## In-App Purchase
 
-- Premium ครอบครัว: 129 ฿/เดือน หรือ 999 ฿/ปี (auto-renew)
-- การชำระเงินผ่าน Apple App Store เท่านั้น
-- ยกเลิกได้ทุกเมื่อใน iPhone → Settings → Apple ID → Subscriptions
-- การชำระเงินจะเกิดขึ้นในบัญชี iTunes ของคุณก่อน 24 ชั่วโมงสุดท้ายของแต่ละรอบ
+- **ปลดล็อกเต็ม** — จ่ายครั้งเดียว ปลดล็อกถาวร ไม่มีการต่ออายุอัตโนมัติ (ราคาแสดงในแอปก่อนยืนยันการซื้อ)
+- การชำระเงินผ่าน Apple App Store เท่านั้น — เราไม่เห็นและไม่เก็บข้อมูลการชำระเงิน
+- รองรับ Family Sharing และกู้คืนการซื้อได้ในแอป (Settings → "กู้คืนการซื้อ")
 
 ## Changes
 
