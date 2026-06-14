@@ -5,7 +5,7 @@ title: Terms of Use — ปั่นป่วน (Panpuan)
 
 # Terms of Use — ปั่นป่วน (Panpuan)
 
-_Last updated: 2026-05-24_
+_Last updated: 2026-06-14_
 
 ## Agreement
 
@@ -20,17 +20,17 @@ _Last updated: 2026-05-24_
 - ขายต่อ, ให้เช่า, หรือ sublicense
 - ใช้แอปเพื่อกิจกรรมผิดกฎหมาย
 
-## Subscriptions
+## In-App Purchase
 
-### Premium ครอบครัว
-- **รายเดือน**: 129 ฿/เดือน (auto-renew)
-- **รายปี**: 999 ฿/ปี (auto-renew, ประหยัด 35%)
-- **Family Sharing**: เปิดใช้งาน — 1 subscription ใช้ได้ทั้ง Apple Family Sharing group
+### ปลดล็อกเต็ม (Full Unlock)
+- **จ่ายครั้งเดียว ปลดล็อกถาวร** — ไม่มีการต่ออายุอัตโนมัติ (auto-renew) และไม่มีค่าใช้จ่ายซ้ำ
+- ราคาแสดงในแอปก่อนยืนยันการซื้อ ตามที่ App Store กำหนดสำหรับแต่ละประเทศ
+- ปลดล็อก: สัตว์ตำนานครบ 10 ตัว, mastery ทอง/เพชร, เหรียญ ×2, ภารกิจ 3 อย่าง/วัน — ถาวร
+- **Family Sharing**: เปิดใช้งาน — ซื้อครั้งเดียวใช้ได้ทั้งสมาชิกใน Apple Family Sharing group
 
 ### การเรียกเก็บเงิน
-- ค่าบริการเรียกเก็บผ่านบัญชี iTunes ของคุณตอนยืนยันการซื้อ
-- การสมัครจะ auto-renew ก่อนรอบจะหมด 24 ชั่วโมง เว้นแต่ปิด auto-renew
-- ยกเลิกได้ใน iPhone → Settings → Apple ID → Subscriptions
+- ค่าบริการเรียกเก็บผ่านบัญชี Apple ID ของคุณตอนยืนยันการซื้อ (ครั้งเดียว)
+- กู้คืนการซื้อได้ทุกเมื่อในแอป: Settings → "กู้คืนการซื้อ"
 
 ### การคืนเงิน
 - ดำเนินการตามนโยบายของ Apple ติดต่อ Apple Support สำหรับ refund
