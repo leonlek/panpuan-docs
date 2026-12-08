@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.classList.add("js")</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ปั่นป่วน — เกมปั่นจักรยานจริง ฟักไข่ สะสมสัตว์ สำหรับเด็ก 3-8 ขวบ</title>
+<meta name="description" content="ปั่นป่วน แอป iPhone ที่ลูกต้องปั่นจักรยานจริงถึงจะได้สัตว์เลี้ยง ปั่นทุก 150 เมตร ฟักไข่ 1 ฟอง สะสมสัตว์ 20 ตัว ไม่มีโฆษณา ไม่ต้องสมัคร ข้อมูลอยู่ในเครื่องเท่านั้น">
+<meta name="theme-color" content="#2FA84F">
+<meta name="apple-itunes-app" content="app-id=6774288836">
+<link rel="canonical" href="https://leonlek.github.io/panpuan-docs/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="th_TH">
+<meta property="og:site_name" content="ปั่นป่วน">
+<meta property="og:title" content="ปั่นป่วน — ปั่นจริง ได้สัตว์จริง!">
+<meta property="og:description" content="เกมที่ลูกต้องปั่นจักรยานจริงถึงจะฟักไข่ได้สัตว์เลี้ยง ฟรีบน iPhone · ไม่มีโฆษณา · ไม่ต้องสมัคร">
+<meta property="og:url" content="https://leonlek.github.io/panpuan-docs/">
+<meta property="og:image" content="https://leonlek.github.io/panpuan-docs/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "ปั่นป่วน",
+  "alternateName": "Panpuan",
+  "operatingSystem": "iOS 17+",
+  "applicationCategory": "GameApplication",
+  "description": "เกมปั่นจักรยานจริงสำหรับเด็ก 3-8 ขวบ ปั่นทุก 150 เมตร ฟักไข่ 1 ฟอง สะสมสัตว์",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "THB" },
+  "installUrl": "https://apps.apple.com/th/app/id6774288836"
+}
+</script>
+
+<style>
+:root{
+  --green:#2FA84F; --green-d:#1E8A5A; --green-dd:#14553a;
+  --ink:#1f3a31; --muted:#5d7269; --line:#e3ece6;
+  --cream:#FFF8EC; --mint:#EAF7EF; --orange:#F29A2E; --purple:#6E58C9;
+  --radius:28px;
+  --shadow:0 20px 50px -20px rgba(20,85,58,.28);
+  --font:"Sukhumvit Set","Noto Sans Thai","Leelawadee UI","Thonburi",system-ui,-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--font);color:var(--ink);background:#fff;line-height:1.6;font-size:18px;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,100% - 40px);margin-inline:auto}
+section{padding:110px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:700;letter-spacing:.3px;
+  color:var(--green-d);background:#dff3e6;border-radius:99px;padding:7px 16px}
+h1,h2,h3{line-height:1.18;letter-spacing:-.5px}
+h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:18px 0 16px}
+.lead{font-size:clamp(18px,1.6vw,21px);color:var(--muted);max-width:620px}
+.center{text-align:center}.center .lead{margin-inline:auto}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:12px;font-weight:700;border-radius:18px;padding:16px 26px;
+  transition:transform .15s ease,box-shadow .15s ease,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-store{background:#111;color:#fff;box-shadow:0 12px 26px -10px rgba(0,0,0,.45)}
+.btn-store:hover{transform:translateY(-2px);box-shadow:0 18px 30px -12px rgba(0,0,0,.5)}
+.btn-store small{display:block;font-size:12px;font-weight:600;opacity:.75;line-height:1.1}
+.btn-store span{display:block;font-size:20px;line-height:1.15}
+.btn-store svg{width:28px;height:28px}
+.btn-ghost{color:var(--green-d);background:#fff;border:2px solid #cfe7d8}
+.btn-ghost:hover{border-color:var(--green)}
+
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s,box-shadow .25s,backdrop-filter .25s}
+.nav.scrolled{background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;color:var(--green-d)}
+.brand img{width:40px;height:40px;border-radius:11px;box-shadow:0 4px 10px rgba(0,0,0,.12)}
+.nav-links{display:flex;gap:30px;font-weight:600;font-size:16px;color:var(--muted)}
+.nav-links a:hover{color:var(--green-d)}
+.nav .btn{padding:10px 18px;font-size:16px;border-radius:14px;background:var(--green);color:#fff}
+.nav .btn:hover{background:var(--green-d)}
+
+/* hero */
+.hero{position:relative;padding:150px 0 90px;
+  background:radial-gradient(1100px 600px at 85% 20%,#FFF1CF 0%,transparent 60%),
+             radial-gradient(900px 600px at 0% 100%,#DDF3E5 0%,transparent 60%),var(--cream)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(42px,6.2vw,76px);font-weight:800;margin:22px 0 20px;color:var(--green-dd)}
+.hero h1 em{font-style:normal;color:var(--green);position:relative;white-space:nowrap}
+.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.06em;height:.22em;background:#FFD66B;z-index:-1;border-radius:6px;opacity:.75}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.chips{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;font-size:15px;font-weight:600;color:var(--muted)}
+.chips span::before{content:"✓";color:var(--green);font-weight:800;margin-right:7px}
+.hero-art{position:relative;display:flex;justify-content:center;min-height:620px}
+.blob{position:absolute;width:520px;height:520px;top:40px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#fff7da,#ffe2a8 55%,#f8c96f);filter:blur(2px);opacity:.75}
+
+/* phone */
+.phone{position:relative;width:300px;aspect-ratio:1320/2868;border-radius:50px;padding:11px;background:#111;
+  box-shadow:0 40px 80px -30px rgba(20,60,40,.55),inset 0 0 0 2px #333}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:40px}
+.hero .phone{transform:rotate(-4deg);z-index:2}
+.float{position:absolute;z-index:3;filter:drop-shadow(0 16px 18px rgba(30,80,60,.25));animation:bob 5s ease-in-out infinite}
+.f1{width:170px;left:-10px;top:330px}
+.f2{width:150px;right:-6px;top:90px;animation-delay:-1.6s}
+.f3{width:130px;right:10px;bottom:20px;animation-delay:-3.2s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+
+/* story */
+.story{background:#fff}
+.story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/4.4;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 65%}
+.photo .badge{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px}
+blockquote{font-size:clamp(21px,2vw,25px);line-height:1.65;font-weight:500;color:var(--ink);margin-top:10px}
+blockquote b{color:var(--green-d)}
+.sig{margin-top:22px;color:var(--muted);font-weight:600}
+
+/* steps */
+.how{background:var(--mint)}
+.how .grid{display:grid;grid-template-columns:1fr 340px;gap:70px;align-items:center;margin-top:50px}
+.steps{display:grid;gap:18px}
+.step{display:flex;gap:22px;align-items:flex-start;background:#fff;border-radius:24px;padding:26px 28px;box-shadow:0 10px 30px -18px rgba(20,85,58,.35)}
+.num{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:26px;font-weight:800;color:#fff;background:var(--green)}
+.step h3{font-size:24px;margin-bottom:4px}
+.step p{color:var(--muted)}
+.stages{display:flex;align-items:flex-end;gap:6px;margin-top:14px;flex-wrap:wrap}
+.stage{text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.stage img,.stage .egg{width:64px;height:64px;object-fit:contain;margin:0 auto 4px}
+.stage .egg{font-size:46px;line-height:64px}
+.stage b{display:block;color:var(--orange)}
+.arrow{color:#a9cdb9;font-size:22px;padding-bottom:26px}
+
+/* pets */
+.zoo{background:#fff}
+.pet-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:54px}
+.pet{background:linear-gradient(180deg,#fbfdfb,#f1f8f3);border:1px solid var(--line);border-radius:24px;padding:18px 10px 16px;text-align:center;
+  transition:transform .2s ease,box-shadow .2s ease}
+.pet:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:var(--shadow)}
+.pet img{width:120px;height:120px;object-fit:contain;margin:0 auto 6px}
+.pet b{display:block;font-size:18px}
+.pet small{font-size:13px;font-weight:700}
+.r-common{color:#6b8a7c}.r-rare{color:#2d8fd5}.r-leg{color:var(--orange)}
+
+.myth{background:radial-gradient(900px 500px at 50% 0%,#7d67dd 0%,transparent 70%),linear-gradient(180deg,#3A2C7A,#1d1642);color:#fff;overflow:hidden;position:relative}
+.myth .eyebrow{background:rgba(255,255,255,.14);color:#efe9ff}
+.myth .lead{color:#d6ccff}
+.myth-row{display:flex;justify-content:center;flex-wrap:wrap;gap:24px 30px;margin:50px auto 0;max-width:960px}
+.myth-row figure{width:150px;text-align:center}
+.myth-row img{width:130px;height:130px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 12px 20px rgba(0,0,0,.4))}
+.myth-row figcaption{font-weight:700;font-size:16px;color:#efe9ff;margin-top:4px}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:
+  radial-gradient(2px 2px at 10% 20%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 80% 15%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 30% 70%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 65% 55%,#fff 50%,transparent 51%),
+  radial-gradient(2px 2px at 90% 80%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 50% 30%,#fff 50%,transparent 51%);opacity:.6}
+
+/* motivation */
+.motive{background:var(--cream)}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:54px}
+.card{background:#fff;border-radius:var(--radius);padding:34px 30px;box-shadow:0 14px 40px -24px rgba(20,85,58,.4)}
+.card .ico{font-size:44px}
+.card h3{font-size:24px;margin:14px 0 8px}
+.card p{color:var(--muted)}
+.mult{display:flex;gap:10px;margin-top:16px}
+.mult div{flex:1;text-align:center;background:#FFF4E2;border-radius:14px;padding:10px 4px;font-size:13px;font-weight:700;color:var(--muted)}
+.mult b{display:block;font-size:24px;color:var(--orange)}
+
+/* parents */
+.parents{background:#fff}
+.parents .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:70px;align-items:center}
+.trust{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.trust>div{border:1px solid var(--line);border-radius:22px;padding:22px}
+.trust .ico{font-size:30px}
+.trust b{display:block;font-size:18px;margin:8px 0 2px}
+.trust p{font-size:15px;color:var(--muted)}
+
+/* pricing */
+.pricing{background:var(--mint)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:900px;margin:54px auto 0}
+.plan{background:#fff;border-radius:var(--radius);padding:38px 34px;box-shadow:0 14px 40px -24px rgba(20,85,58,.4);position:relative}
+.plan.pro{background:linear-gradient(160deg,#1E8A5A,#14553a);color:#fff}
+.plan .tag{position:absolute;top:-14px;right:26px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;border-radius:99px;padding:6px 14px}
+.plan h3{font-size:24px}
+.price{font-size:46px;font-weight:800;margin:10px 0 2px}
+.price small{font-size:17px;font-weight:600;opacity:.75}
+.plan .note{font-size:15px;opacity:.75}
+.plan ul{list-style:none;margin-top:24px;display:grid;gap:11px}
+.plan li{padding-left:30px;position:relative}
+.plan li::before{content:"✓";position:absolute;left:0;font-weight:800;color:var(--green)}
+.plan.pro li::before{color:#FFD66B}
+
+/* faq */
+.faq{background:#fff}
+.faq-list{max-width:820px;margin:50px auto 0;display:grid;gap:12px}
+details{border:1px solid var(--line);border-radius:20px;padding:0 26px;background:#fbfdfc;transition:background .2s}
+details[open]{background:#fff;box-shadow:0 12px 30px -22px rgba(20,85,58,.45)}
+summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;padding:22px 34px 22px 0;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:28px;color:var(--green);transition:transform .2s}
+details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+details p{color:var(--muted);padding-bottom:22px}
+
+/* cta */
+.cta{padding:0 0 110px;background:#fff}
+.cta-box{border-radius:40px;padding:70px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(600px 300px at 20% 0%,#47c46a,transparent 70%),linear-gradient(135deg,#2FA84F,#1E8A5A)}
+.cta-box h2{margin-top:0}
+.cta-box p{opacity:.9;font-size:20px}
+.cta-box .btn-store{margin-top:30px}
+.cta-box .p1,.cta-box .p2{position:absolute;width:170px;bottom:-14px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.25))}
+.cta-box .p1{left:30px}.cta-box .p2{right:30px}
+
+footer{background:#0f2a20;color:#b6cbc1;padding:50px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer .brand{color:#fff;font-size:20px}
+footer nav{display:flex;flex-wrap:wrap;gap:24px}
+footer a:hover{color:#fff}
+
+/* reveal */
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}.float{animation:none}.js .reveal{opacity:1;transform:none;transition:none}
+}
+
+/* responsive */
+@media (max-width:960px){
+  section{padding:80px 0}
+  .nav-links{display:none}
+  .hero{padding-top:120px}
+  .hero .wrap,.story .wrap,.parents .wrap,.how .grid{grid-template-columns:1fr}
+  .hero-art{min-height:540px}
+  .how .grid .phone{margin:0 auto}
+  .pet-grid{grid-template-columns:repeat(3,1fr)}
+  .cards3{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .hero .phone{width:240px}
+  .blob{width:380px;height:380px}
+  .f1{width:120px;left:0;top:260px}.f2{width:110px;top:60px}.f3{width:100px}
+  .hero-art{min-height:460px}
+  .trust{grid-template-columns:1fr}
+  .btn-store,.hero-cta .btn-ghost{width:100%;justify-content:center}
+  .pet-grid{grid-template-columns:repeat(3,1fr);gap:10px}.pet{padding:12px 4px}.pet img{width:84px;height:84px}.pet b{font-size:16px}
+  .myth-row{gap:16px 6px}.myth-row figure{width:104px}.myth-row img{width:92px;height:92px}
+  .cta-box{padding:56px 22px 140px}
+  .cta-box .p1,.cta-box .p2{width:120px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">ปั่นป่วน</a>
+    <nav class="nav-links">
+      <a href="#how">วิธีเล่น</a><a href="#zoo">สัตว์</a><a href="#parents">สำหรับพ่อแม่</a><a href="#pricing">ราคา</a><a href="#faq">คำถาม</a>
+    </nav>
+    <a class="btn" href="https://apps.apple.com/th/app/id6774288836">ดาวน์โหลดฟรี</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">🚲 แอปฟรีบน iPhone · สำหรับเด็ก 3-8 ขวบ</span>
+      <h1>ลูกต้อง<em>ปั่นจักรยานจริง</em><br>ถึงจะได้สัตว์เลี้ยง!</h1>
+      <p class="lead">ปั่นทุก 150 เมตร ไข่ฟัก 1 ฟอง เลี้ยงจนโต แล้วพาเข้าสวนสัตว์ของตัวเอง เกมที่ยิ่งเล่น ลูกยิ่งได้ออกกำลังกาย</p>
+      <div class="hero-cta">
+        <a class="btn btn-store" href="https://apps.apple.com/th/app/id6774288836">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+          <div><small>ดาวน์โหลดฟรีบน</small><span>App Store</span></div>
+        </a>
+        <a class="btn btn-ghost" href="#how">ดูวิธีเล่น ↓</a>
+      </div>
+      <div class="chips"><span>ไม่มีโฆษณา</span><span>ไม่ต้องสมัครสมาชิก</span><span>ข้อมูลอยู่ในเครื่องเท่านั้น</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="blob"></div>
+      <div class="phone"><img src="assets/shots/home.jpg" alt="หน้าหลักแอปปั่นป่วน มีไข่รอฟัก"></div>
+      <img class="float f1" src="assets/pets/elephant_baby.webp" alt="">
+      <img class="float f2" src="assets/pets/unicorn_baby.webp" alt="">
+      <img class="float f3" src="assets/pets/panda_baby.webp" alt="">
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story">
+  <div class="wrap">
+    <div class="photo reveal"><img src="assets/kid.jpg" alt="เด็กปั่นจักรยานในสวน" loading="lazy"><div class="badge">🥚 อีก 40 ม. ไข่จะฟัก!</div></div>
+    <div class="reveal">
+      <span class="eyebrow">ที่มาของปั่นป่วน</span>
+      <h2>จากพ่อที่ชวนลูก<br>ไปปั่นไม่สำเร็จ</h2>
+      <blockquote>ลูกชายผม 5 ขวบติดจอมาก ชวนไปปั่นจักรยานทีไรก็ "เดี๋ยวก่อน" ผมเป็นโปรแกรมเมอร์ เลยทำเกมขึ้นมาหนึ่งเกม กติกาง่าย ๆ <b>อยากได้สัตว์เลี้ยง ต้องปั่นจริง</b> ตอนนี้คนที่ทวงให้ออกไปปั่นกลายเป็นลูกไปแล้ว</blockquote>
+      <p class="sig">— พ่อผู้สร้างปั่นป่วน</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">วิธีเล่น</span>
+      <h2>ง่ายจนเด็ก 3 ขวบก็เล่นได้</h2>
+      <p class="lead">ไม่ต้องอ่านเยอะ แค่กดปุ่มเดียวแล้วออกไปปั่น</p>
+    </div>
+    <div class="grid">
+      <div class="steps">
+        <div class="step reveal"><div class="num">1</div><div><h3>กด "ปั่นเลย!"</h3><p>ติดมือถือไว้ที่แฮนด์ หรือให้พ่อแม่ถือตามไปก็ได้ แอปนับระยะด้วย GPS เฉพาะตอนปั่น</p></div></div>
+        <div class="step reveal"><div class="num">2</div><div><h3>ปั่นทุก 150 ม. สัตว์โตขึ้น 1 ขั้น</h3><p>ลุ้นว่าในไข่เป็นตัวอะไร แล้วดูมันโตไปพร้อมกับระยะที่ลูกปั่น</p>
+          <div class="stages">
+            <div class="stage"><div class="egg">🥚</div>ไข่<b>0 ม.</b></div><span class="arrow">›</span>
+            <div class="stage"><img src="assets/pets/elephant_baby.webp" alt="">เบบี้<b>150 ม.</b></div><span class="arrow">›</span>
+            <div class="stage"><img src="assets/pets/elephant_teen.webp" alt="">วัยรุ่น<b>300 ม.</b></div><span class="arrow">›</span>
+            <div class="stage"><img src="assets/pets/elephant_adult.webp" alt="">โตเต็มวัย<b>450 ม.</b></div>
+          </div></div></div>
+        <div class="step reveal"><div class="num">3</div><div><h3>พาเข้าสวนสัตว์ แล้วฟักฟองใหม่</h3><p>สะสมให้ครบทั้ง 10 ตัว เพื่อปลดล็อกสัตว์ในตำนาน</p></div></div>
+      </div>
+      <div class="phone reveal"><img src="assets/shots/ride.jpg" alt="หน้าจอขณะปั่น แสดงความเร็ว ระยะทาง และสัตว์คู่หู" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ZOO -->
+<section class="zoo" id="zoo">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">เพื่อนที่รออยู่ในไข่</span>
+      <h2>สัตว์ 10 ตัว รอลูกไปฟัก</h2>
+      <p class="lead">ทุกฟองต้องลุ้น มีทั้งตัวธรรมดา ตัวหายาก และตัวสุดยอด</p>
+    </div>
+    <div class="pet-grid">
+      <div class="pet reveal"><img src="assets/pets/elephant_baby.webp" alt="" loading="lazy"><b>ช้าง</b><small class="r-common">ธรรมดา</small></div>
+      <div class="pet reveal"><img src="assets/pets/hippo_baby.webp" alt="" loading="lazy"><b>ฮิปโป</b><small class="r-common">ธรรมดา</small></div>
+      <div class="pet reveal"><img src="assets/pets/penguin_baby.webp" alt="" loading="lazy"><b>เพนกวิน</b><small class="r-common">ธรรมดา</small></div>
+      <div class="pet reveal"><img src="assets/pets/capybara_baby.webp" alt="" loading="lazy"><b>คาปิบารา</b><small class="r-common">ธรรมดา</small></div>
+      <div class="pet reveal"><img src="assets/pets/zebra_baby.webp" alt="" loading="lazy"><b>ม้าลาย</b><small class="r-rare">หายาก</small></div>
+      <div class="pet reveal"><img src="assets/pets/panda_baby.webp" alt="" loading="lazy"><b>แพนด้า</b><small class="r-rare">หายาก</small></div>
+      <div class="pet reveal"><img src="assets/pets/giraffe_baby.webp" alt="" loading="lazy"><b>ยีราฟ</b><small class="r-rare">หายาก</small></div>
+      <div class="pet reveal"><img src="assets/pets/lion_baby.webp" alt="" loading="lazy"><b>สิงโต</b><small class="r-leg">สุดยอด</small></div>
+      <div class="pet reveal"><img src="assets/pets/trex_baby.webp" alt="" loading="lazy"><b>ทีเร็กซ์</b><small class="r-leg">สุดยอด</small></div>
+      <div class="pet reveal"><img src="assets/pets/great_white_baby.webp" alt="" loading="lazy"><b>ฉลามขาว</b><small class="r-leg">สุดยอด</small></div>
+    </div>
+  </div>
+</section>
+
+<section class="myth">
+  <div class="stars"></div>
+  <div class="wrap center" style="position:relative">
+    <div class="reveal">
+      <span class="eyebrow">✨ ความลับ</span>
+      <h2>เก็บครบ 10 ตัว แล้วจะเจอ...</h2>
+      <p class="lead">สัตว์ในตำนานอีก 10 ตัว ใช้เหรียญที่ได้จากการปั่นสุ่มออกมา</p>
+    </div>
+    <div class="myth-row">
+      <figure class="reveal"><img src="assets/pets/fire_dragon_baby.webp" alt="" loading="lazy"><figcaption>มังกรไฟ</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/unicorn_baby.webp" alt="" loading="lazy"><figcaption>ยูนิคอร์น</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/phoenix_baby.webp" alt="" loading="lazy"><figcaption>ฟีนิกซ์</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/pegasus_baby.webp" alt="" loading="lazy"><figcaption>เพกาซัส</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/kitsune_baby.webp" alt="" loading="lazy"><figcaption>คิตซึเนะ</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/griffin_baby.webp" alt="" loading="lazy"><figcaption>กริฟฟิน</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/kraken_baby.webp" alt="" loading="lazy"><figcaption>คราเคน</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/fairy_baby.webp" alt="" loading="lazy"><figcaption>นางฟ้า</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/cerberus_baby.webp" alt="" loading="lazy"><figcaption>เซอร์เบอรัส</figcaption></figure>
+      <figure class="reveal"><img src="assets/pets/golem_baby.webp" alt="" loading="lazy"><figcaption>โกเลม</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- MOTIVATION -->
+<section class="motive">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">อยากออกไปปั่นทุกวัน</span>
+      <h2>ลูกทวงเองว่า "ไปปั่นกัน!"</h2>
+      <p class="lead">มีเป้าหมายเล็ก ๆ ให้ลุ้นทุกวัน ไม่ต้องบังคับ</p>
+    </div>
+    <div class="cards3">
+      <div class="card reveal"><div class="ico">🔥</div><h3>ปั่นต่อเนื่อง ได้เหรียญเพิ่ม</h3><p>ยิ่งปั่นติดกันหลายวัน ยิ่งได้เหรียญคูณเพิ่ม</p>
+        <div class="mult"><div>2 วัน<b>×1.5</b></div><div>5 วัน<b>×2</b></div><div>7 วัน<b>×3</b></div></div></div>
+      <div class="card reveal"><div class="ico">🎯</div><h3>ภารกิจประจำวัน</h3><p>เช่น "ปั่นให้ได้ 500 เมตร" ทำสำเร็จรับเหรียญกับ XP เลเวลขึ้นแล้วภารกิจก็ท้าทายขึ้น</p></div>
+      <div class="card reveal"><div class="ico">🎁</div><h3>หีบรางวัลทุก 7 วัน</h3><p>ปั่นครบทุก 7 วันได้เปิดหีบ ลุ้นเหรียญโบนัสและโอกาสสุ่มสัตว์ในตำนานฟรี</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARENTS -->
+<section class="parents" id="parents">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="eyebrow">สำหรับพ่อแม่</span>
+      <h2>ให้ลูกเล่นได้<br>อย่างสบายใจ</h2>
+      <p class="lead">เราทำแอปนี้แบบที่อยากให้ลูกตัวเองเล่น ไม่มีอะไรแอบแฝง</p>
+      <p style="margin-top:24px"><a class="btn btn-ghost" href="./privacy.html">อ่านนโยบายความเป็นส่วนตัว →</a></p>
+    </div>
+    <div class="trust">
+      <div class="reveal"><div class="ico">🚫</div><b>ไม่มีโฆษณา</b><p>ไม่มีป๊อปอัป ไม่มีของล่อให้กดซื้อ</p></div>
+      <div class="reveal"><div class="ico">💬</div><b>ไม่มีแชท ไม่มีโซเชียล</b><p>ไม่มีคนแปลกหน้าติดต่อลูกได้</p></div>
+      <div class="reveal"><div class="ico">📱</div><b>ข้อมูลอยู่ในเครื่อง</b><p>ไม่ต้องสมัคร ไม่ส่งข้อมูลขึ้นเซิร์ฟเวอร์ ไม่มีระบบติดตาม</p></div>
+      <div class="reveal"><div class="ico">📍</div><b>GPS เฉพาะตอนปั่น</b><p>หยุดทันทีเมื่อออกจากหน้าปั่น ไม่ติดตามตำแหน่งเบื้องหลัง</p></div>
+      <div class="reveal"><div class="ico">🔒</div><b>ด่านกันเด็กกด</b><p>ลิงก์ออกนอกแอปต้องแก้โจทย์เลขก่อน ส่วนการซื้อต้องยืนยันด้วย Apple ID</p></div>
+      <div class="reveal"><div class="ico">🗑️</div><b>ลบข้อมูลได้เอง</b><p>ลบทุกอย่างได้จากหน้าตั้งค่าในแอป</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">ราคา</span>
+      <h2>เล่นฟรีได้ครบ ไม่มีรายเดือน</h2>
+      <p class="lead">อยากได้มากกว่านั้น ซื้อครั้งเดียว ใช้ได้ตลอด</p>
+    </div>
+    <div class="plans">
+      <div class="plan reveal">
+        <h3>ฟรี</h3>
+        <div class="price">฿0</div>
+        <div class="note">เล่นได้ตลอด ไม่มีจำกัดเวลา</div>
+        <ul>
+          <li>สัตว์ครบทั้ง 10 ตัว</li>
+          <li>สัตว์ในตำนาน 2 ตัว</li>
+          <li>ภารกิจวันละ 1 อัน</li>
+          <li>ระบบปั่น ฟักไข่ เลเวล และหีบรางวัลครบ</li>
+        </ul>
+      </div>
+      <div class="plan pro reveal">
+        <span class="tag">ราคาเปิดตัว</span>
+        <h3>ปลดล็อกเต็ม 👑</h3>
+        <div class="price">฿199 <small>ครั้งเดียว</small></div>
+        <div class="note">ไม่ใช่รายเดือน · ใช้ได้ทั้งครอบครัวด้วย Family Sharing</div>
+        <ul>
+          <li>สัตว์ในตำนานครบ 10 ตัว</li>
+          <li>เลี้ยงซ้ำเป็นตัวทองและเพชร</li>
+          <li>เหรียญ ×2 ทุกรอบที่ปั่น</li>
+          <li>ภารกิจวันละ 3 อัน</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">คำถามที่พบบ่อย</span>
+      <h2>สงสัยอะไรถามได้</h2>
+    </div>
+    <div class="faq-list">
+      <details class="reveal"><summary>ลูกต้องถือมือถือขณะปั่นไหม?</summary><p>ไม่ต้องถือ แนะนำให้ติดมือถือไว้ที่แฮนด์ด้วยที่จับโทรศัพท์ หรือให้พ่อแม่ถือตามไประหว่างเดินหรือปั่นข้าง ๆ ได้เลย แอปนับระยะจากตำแหน่งของมือถือ</p></details>
+      <details class="reveal"><summary>ต้องเปิดหน้าจอไว้ตลอดไหม?</summary><p>ต้องเปิดหน้าปั่นไว้ แอปนับระยะเฉพาะตอนอยู่ในหน้าปั่นเท่านั้น เพื่อไม่ต้องขอสิทธิ์ติดตามตำแหน่งเบื้องหลัง ซึ่งปลอดภัยกว่าสำหรับเด็ก</p></details>
+      <details class="reveal"><summary>ใช้อินเทอร์เน็ตไหม?</summary><p>การเล่นไม่ต้องต่อเน็ต ใช้แค่ GPS ในเครื่อง ต่อเน็ตเฉพาะตอนซื้อหรือกู้คืนการซื้อผ่าน App Store</p></details>
+      <details class="reveal"><summary>มีบน Android ไหม?</summary><p>ตอนนี้มีเฉพาะ iPhone (iOS 17 ขึ้นไป)</p></details>
+      <details class="reveal"><summary>เหมาะกับเด็กอายุเท่าไหร่?</summary><p>ออกแบบสำหรับเด็ก 3-8 ขวบ ใช้ภาพและปุ่มใหญ่ ไม่ต้องอ่านหนังสือคล่องก็เล่นได้ ส่วนเด็กเล็กแนะนำให้ผู้ปกครองดูแลใกล้ชิดขณะปั่น</p></details>
+      <details class="reveal"><summary>ซื้อปลดล็อกแล้ว เปลี่ยนเครื่องได้ไหม?</summary><p>ได้ กด "Restore" ในแอปด้วย Apple ID เดิม และคนในครอบครัวที่อยู่ใน Family Sharing ใช้ได้ด้วย</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <img class="p1" src="assets/pets/trex_baby.webp" alt="" loading="lazy">
+      <img class="p2" src="assets/pets/fire_dragon_baby.webp" alt="" loading="lazy">
+      <h2>ไข่ฟองแรกรออยู่แล้ว 🥚</h2>
+      <p>ดาวน์โหลดฟรี แล้วออกไปปั่นด้วยกันเย็นนี้</p>
+      <a class="btn btn-store" href="https://apps.apple.com/th/app/id6774288836">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14"/></svg>
+        <div><small>ดาวน์โหลดฟรีบน</small><span>App Store</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="">ปั่นป่วน</a>
+    <nav>
+      <a href="./privacy.html">นโยบายความเป็นส่วนตัว</a>
+      <a href="./terms.html">ข้อตกลงการใช้งาน</a>
+      <a href="mailto:leonlek@hotmail.com">ติดต่อ: leonlek@hotmail.com</a>
+    </nav>
+    <div>© 2026 ปั่นป่วน</div>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const onScroll=()=>nav.classList.toggle('scrolled',scrollY>10);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%5)*60+'ms';io.observe(el)});
+</script>
+</body>
+</html>
