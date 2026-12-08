@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#2FA84F">
 <meta name="apple-itunes-app" content="app-id=6774288836">
 <link rel="canonical" href="https://leonlek.github.io/panpuan-docs/">
+<link rel="alternate" hreflang="th" href="https://leonlek.github.io/panpuan-docs/">
+<link rel="alternate" hreflang="en" href="https://leonlek.github.io/panpuan-docs/en/">
+<link rel="alternate" hreflang="x-default" href="https://leonlek.github.io/panpuan-docs/">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
@@ -87,6 +90,14 @@ h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:18px 0 16px}
 .nav-links a:hover{color:var(--green-d)}
 .nav .btn{padding:10px 18px;font-size:16px;border-radius:14px;background:var(--green);color:#fff}
 .nav .btn:hover{background:var(--green-d)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.lang{font-weight:700;font-size:14px;color:var(--muted);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:rgba(255,255,255,.6)}
+.lang:hover{color:var(--green-d);border-color:var(--green)}
+.btn-store{background:#111;color:#fff;box-shadow:0 12px 26px -10px rgba(0,0,0,.45)}
+.btn-store:hover{transform:translateY(-2px)}
+.btn-store small{display:block;font-size:12px;font-weight:600;opacity:.75;line-height:1.1}
+.btn-store span{display:block;font-size:20px;line-height:1.15}
+.btn-store svg{width:28px;height:28px}
 
 /* hero */
 .hero{position:relative;padding:150px 0 90px;
@@ -117,12 +128,12 @@ h2{font-size:clamp(34px,4.6vw,54px);font-weight:800;margin:18px 0 16px}
 /* story */
 .story{background:#fff}
 .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
-.photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/4.4;position:relative}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 65%}
-.photo .badge{position:absolute;left:18px;bottom:18px;background:rgba(255,255,255,.92);border-radius:16px;padding:10px 16px;font-weight:700;font-size:15px}
 blockquote{font-size:clamp(21px,2vw,25px);line-height:1.65;font-weight:500;color:var(--ink);margin-top:10px}
 blockquote b{color:var(--green-d)}
 .sig{margin-top:22px;color:var(--muted);font-weight:600}
+.clip{position:relative;justify-self:center;width:min(100%,360px);aspect-ratio:9/16;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);background:#111}
+.clip video{width:100%;height:100%;object-fit:cover;display:block}
+.clip .badge{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);border-radius:14px;padding:8px 14px;font-weight:700;font-size:14px}
 
 /* steps */
 .how{background:var(--mint)}
@@ -214,7 +225,7 @@ details p{color:var(--muted);padding-bottom:22px}
   background:radial-gradient(600px 300px at 20% 0%,#47c46a,transparent 70%),linear-gradient(135deg,#2FA84F,#1E8A5A)}
 .cta-box h2{margin-top:0}
 .cta-box p{opacity:.9;font-size:20px}
-.cta-box .store-badge{margin-top:30px}
+.cta-box .store-badge,.cta-box .btn-store{margin-top:30px}
 .cta-box .p1,.cta-box .p2{position:absolute;width:170px;bottom:-14px;filter:drop-shadow(0 12px 16px rgba(0,0,0,.25))}
 .cta-box .p1{left:30px}.cta-box .p2{right:30px}
 
@@ -267,7 +278,7 @@ footer a:hover{color:#fff}
     <nav class="nav-links">
       <a href="#how">วิธีเล่น</a><a href="#zoo">สัตว์</a><a href="#parents">สำหรับพ่อแม่</a><a href="#pricing">ราคา</a><a href="#faq">คำถาม</a>
     </nav>
-    <a class="btn" href="https://apps.apple.com/th/app/id6774288836">ดาวน์โหลดฟรี</a>
+    <div class="nav-right"><a class="lang" href="en/" hreflang="en" lang="en">EN</a><a class="btn" href="https://apps.apple.com/th/app/id6774288836">ดาวน์โหลดฟรี</a></div>
   </div>
 </header>
 
@@ -299,7 +310,7 @@ footer a:hover{color:#fff}
 <!-- STORY -->
 <section class="story">
   <div class="wrap">
-    <div class="photo reveal"><img src="assets/kid.jpg" alt="เด็กปั่นจักรยานในสวน" loading="lazy"><div class="badge">🥚 อีก 40 ม. ไข่จะฟัก!</div></div>
+    <div class="clip reveal"><video src="assets/video/trex-hatch.mp4" poster="assets/video/trex-hatch-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="คลิปลูกปั่นจักรยานจนไข่ฟักเป็นทีเร็กซ์"></video><div class="badge">🎬 ปั่นจริง ไข่ฟักจริง</div></div>
     <div class="reveal">
       <span class="eyebrow">ที่มาของปั่นป่วน</span>
       <h2>จากพ่อที่ชวนลูก<br>ไปปั่นไม่สำเร็จ</h2>
@@ -504,6 +515,7 @@ const onScroll=()=>nav.classList.toggle('scrolled',scrollY>10);
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%5)*60+'ms';io.observe(el)});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.querySelectorAll('.clip video').forEach(v=>{v.pause();v.removeAttribute('autoplay');v.controls=true});
 </script>
 </body>
 </html>
